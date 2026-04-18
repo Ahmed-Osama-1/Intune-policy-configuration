@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Eldib</title>
+
+    <style>
+      :root {
+        --color-background-primary: #1e1e1e;
+        --color-background-secondary: #2a2a2a;
+        --color-background-tertiary: #333;
+
+        --color-text-primary: #ffffff;
+        --color-text-secondary: #b3b3b3;
+        --color-text-tertiary: #8a8a8a;
+
+        --color-border-tertiary: #3a3a3a;
+        --color-border-secondary: #444;
+
+        --color-background-success: #1b5e20;
+        --color-text-success: #81c784;
+
+        --color-background-warning: #3e2723;
+        --color-text-warning: #ffb74d;
+
+        --color-background-danger: #3b0d0d;
+        --color-text-danger: #ef5350;
+
+        --color-background-info: #0d2b3b;
+        --color-text-info: #4fc3f7;
+      }
+      body {
+        background: #121212;
+        color: var(--color-text-primary);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      .hdr {
+        padding: 1.25rem 1.5rem 1rem;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+      }
+      .hdr h1 {
+        font-size: 17px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+      }
+      .hdr p {
+        font-size: 13px;
+        color: var(--color-text-secondary);
+        margin-top: 3px;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        padding: 10px 1.5rem 0;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+      }
+      .tab {
+        font-size: 12px;
+        padding: 6px 14px;
+        border-radius: 6px 6px 0 0;
+        cursor: pointer;
+        border: 0.5px solid transparent;
+        color: var(--color-text-secondary);
+        background: transparent;
+        white-space: nowrap;
+        border-bottom: none;
+      }
+      .tab.active {
+        background: var(--color-background-primary);
+        border-color: var(--color-border-tertiary);
+        border-bottom-color: var(--color-background-primary);
+        color: var(--color-text-primary);
+        font-weight: 500;
+        margin-bottom: -1px;
+      }
+      .tab:hover:not(.active) {
+        background: var(--color-background-secondary);
+      }
+      .body {
+        padding: 1.25rem 1.5rem 1.5rem;
+      }
+      .plat-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+      }
+      .plat-btn {
+        font-size: 12px;
+        padding: 5px 14px;
+        border-radius: 20px;
+        cursor: pointer;
+        border: 0.5px solid var(--color-border-secondary);
+        background: var(--color-background-secondary);
+        color: var(--color-text-secondary);
+      }
+      .plat-btn.active {
+        background: var(--color-background-info);
+        color: var(--color-text-info);
+        border-color: var(--color-border-info);
+      }
+      .section {
+        margin-bottom: 1.25rem;
+      }
+      .sec-title {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--color-text-tertiary);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+      }
+      .setting-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+        gap: 12px;
+      }
+      .setting-row:last-child {
+        border-bottom: none;
+      }
+      .s-left {
+        flex: 1;
+      }
+      .s-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+      }
+      .s-desc {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        margin-top: 2px;
+        line-height: 1.5;
+      }
+      .s-val {
+        font-size: 12px;
+        font-weight: 500;
+        padding: 3px 10px;
+        border-radius: 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .v-block {
+        background: var(--color-background-danger);
+        color: var(--color-text-danger);
+      }
+      .v-require {
+        background: var(--color-background-success);
+        color: var(--color-text-success);
+      }
+      .v-info {
+        background: var(--color-background-info);
+        color: var(--color-text-info);
+      }
+      .v-warn {
+        background: var(--color-background-warning);
+        color: var(--color-text-warning);
+      }
+      .v-neutral {
+        background: var(--color-background-secondary);
+        color: var(--color-text-primary);
+        border: 0.5px solid var(--color-border-tertiary);
+      }
+      .callout {
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-top: 6px;
+      }
+      .callout-info {
+        background: var(--color-background-info);
+        color: var(--color-text-secondary);
+      }
+      .callout-warn {
+        background: var(--color-background-warning);
+        color: var(--color-text-secondary);
+      }
+      .callout-success {
+        background: var(--color-background-success);
+        color: var(--color-text-secondary);
+      }
+      .callout-danger {
+        background: var(--color-background-danger);
+        color: var(--color-text-secondary);
+      }
+      .callout strong {
+        color: var(--color-text-primary);
+        font-weight: 500;
+      }
+      .flow {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 6px 0;
+      }
+      .flow-node {
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: var(--color-background-secondary);
+        border: 0.5px solid var(--color-border-tertiary);
+        color: var(--color-text-secondary);
+      }
+      .flow-arrow {
+        font-size: 11px;
+        color: var(--color-text-tertiary);
+      }
+      .tag-inline {
+        display: inline-block;
+        font-size: 11px;
+        padding: 2px 7px;
+        border-radius: 4px;
+        font-weight: 500;
+      }
+      .tag-block {
+        background: var(--color-background-danger);
+        color: var(--color-text-danger);
+      }
+      .tag-allow {
+        background: var(--color-background-success);
+        color: var(--color-text-success);
+      }
+      .data-flow-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .df-card {
+        border: 0.5px solid var(--color-border-tertiary);
+        border-radius: 8px;
+        padding: 10px 12px;
+        background: var(--color-background-primary);
+      }
+      .df-card-title {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+        margin-bottom: 6px;
+      }
+      .df-row {
+        font-size: 11px;
+        color: var(--color-text-secondary);
+        padding: 3px 0;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .df-row:last-child {
+        border-bottom: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2 class="sr-only">
+      Eldib & Co — Intune Device Compliance Policy and App Protection Policy for
+      iOS and Android
+    </h2>
+
+    <div class="hdr">
+      <h1>Eldib & Co — Intune policy configuration</h1>
+      <p>
+        Device Compliance Policy + App Protection Policy (MAM) · iOS & Android ·
+        M365 Business Premium
+      </p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('compliance', this)">
+        Device compliance
+      </button>
+      <button class="tab" onclick="showTab('mam', this)">
+        App protection (MAM)
+      </button>
+      <button class="tab" onclick="showTab('dataflow', this)">
+        Data flow rules
+      </button>
+      <button class="tab" onclick="showTab('deploy', this)">
+        Deployment steps
+      </button>
+    </div>
+
+    <div class="body">
+      <div id="tab-compliance">
+        <div class="plat-row">
+          <button class="plat-btn active" onclick="showPlat('ios', this)">
+            iOS / iPadOS
+          </button>
+          <button class="plat-btn" onclick="showPlat('android', this)">
+            Android (Work profile)
+          </button>
+          <button class="plat-btn" onclick="showPlat('windows', this)">
+            Windows 10/11
+          </button>
+        </div>
+
+        <div id="plat-ios">
+          <div class="section">
+            <div class="sec-title">Device health</div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Jailbroken devices</div>
+                <div class="s-desc">
+                  Detect if device OS has been jailbroken/rooted
+                </div>
+              </div>
+              <span class="s-val v-block">Block</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Device threat level (Defender)</div>
+                <div class="s-desc">
+                  Require Defender for Endpoint integration to be below threat
+                  threshold
+                </div>
+              </div>
+              <span class="s-val v-require">Secured</span>
+            </div>
+          </div>
+          <div class="section">
+            <div class="sec-title">Device properties</div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Minimum OS version</div>
+                <div class="s-desc">
+                  Block devices running outdated iOS versions
+                </div>
+              </div>
+              <span class="s-val v-neutral">iOS 16.0</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Maximum OS version</div>
+                <div class="s-desc">
+                  Leave blank unless you need to block specific versions
+                </div>
+              </div>
+              <span class="s-val v-neutral">Not configured</span>
+            </div>
+          </div>
+          <div class="section">
+            <div class="sec-title">System security</div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Require password</div>
+                <div class="s-desc">
+                  Device must have a screen lock password/PIN
+                </div>
+              </div>
+              <span class="s-val v-require">Require</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Simple passwords</div>
+                <div class="s-desc">Block passwords like 1234, 0000</div>
+              </div>
+              <span class="s-val v-block">Block</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Minimum password length</div>
+                <div class="s-desc">Minimum characters required</div>
+              </div>
+              <span class="s-val v-neutral">6</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Required password type</div>
+                <div class="s-desc">Force alphanumeric or numeric password</div>
+              </div>
+              <span class="s-val v-neutral">Alphanumeric</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">
+                  Maximum minutes of inactivity before lock
+                </div>
+                <div class="s-desc">Auto-lock screen after inactivity</div>
+              </div>
+              <span class="s-val v-neutral">5 minutes</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Password expiration (days)</div>
+                <div class="s-desc">Force password change periodically</div>
+              </div>
+              <span class="s-val v-neutral">90 days</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">
+                  Number of previous passwords to prevent reuse
+                </div>
+              </div>
+              <span class="s-val v-neutral">5</span>
+            </div>
+          </div>
+          <div class="section">
+            <div class="sec-title">Noncompliance actions</div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Mark device noncompliant</div>
+                <div class="s-desc">
+                  Immediately flag as noncompliant when rule violated
+                </div>
+              </div>
+              <span class="s-val v-neutral">Immediately</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Send email to end user</div>
+                <div class="s-desc">
+                  Notify user their device is noncompliant
+                </div>
+              </div>
+              <span class="s-val v-neutral">After 1 day</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Retire device</div>
+                <div class="s-desc">
+                  Remove corporate data if noncompliance persists
+                </div>
+              </div>
+              <span class="s-val v-warn">After 30 days</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="plat-android" style="display: none">
+          <div class="section">
+            <div class="sec-title">Device health</div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Rooted devices</div>
+                <div class="s-desc">
+                  Block rooted Android devices from accessing corporate data
+                </div>
+              </div>
+              <span class="s-val v-block">Block</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Google Play Protect</div>
+                <div class="s-desc">
+                  Require Play Protect scan is enabled and passing
+                </div>
+              </div>
+              <span class="s-val v-require">Require</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Device threat level</div>
+                <div class="s-desc">
+                  Microsoft Defender for Endpoint integration
+                </div>
+              </div>
+              <span class="s-val v-require">Secured</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">SafetyNet device attestation</div>
+                <div class="s-desc">
+                  Verify device hardware/software integrity via Google SafetyNet
+                </div>
+              </div>
+              <span class="s-val v-neutral">Basic integrity + certified</span>
+            </div>
+          </div>
+          <div class="section">
+            <div class="sec-title">Device properties</div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Minimum OS version</div>
+              </div>
+              <span class="s-val v-neutral">Android 11.0</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Work profile enrollment type</div>
+                <div class="s-desc">
+                  Use Android Enterprise Work Profile for BYOD
+                </div>
+              </div>
+              <span class="s-val v-neutral">Work Profile (BYOD)</span>
+            </div>
+          </div>
+          <div class="section">
+            <div class="sec-title">System security</div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Require password</div>
+              </div>
+              <span class="s-val v-require">Require</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Minimum password length</div>
+              </div>
+              <span class="s-val v-neutral">6</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Required password type</div>
+              </div>
+              <span class="s-val v-neutral">Numeric complex</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Encryption of data storage</div>
+                <div class="s-desc">
+                  Require device storage encryption (enforced by Android by
+                  default on 10+)
+                </div>
+              </div>
+              <span class="s-val v-require">Require</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">
+                  Maximum minutes of inactivity before screen locks
+                </div>
+              </div>
+              <span class="s-val v-neutral">5 minutes</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">
+                  Number of sign-in failures before wiping device
+                </div>
+                <div class="s-desc">
+                  Wipe work profile after repeated failed unlock attempts
+                </div>
+              </div>
+              <span class="s-val v-warn">10 attempts</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="plat-windows" style="display: none">
+          <div class="section">
+            <div class="sec-title">Device health</div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Require BitLocker</div>
+                <div class="s-desc">Disk must be encrypted with BitLocker</div>
+              </div>
+              <span class="s-val v-require">Require</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Require Secure Boot</div>
+                <div class="s-desc">Device must boot into a trusted state</div>
+              </div>
+              <span class="s-val v-require">Require</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Require code integrity</div>
+                <div class="s-desc">
+                  Code Integrity validates drivers and system files each boot
+                </div>
+              </div>
+              <span class="s-val v-require">Require</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Microsoft Defender Antimalware</div>
+              </div>
+              <span class="s-val v-require">Require</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">
+                  Microsoft Defender Antimalware minimum version
+                </div>
+              </div>
+              <span class="s-val v-neutral">4.18.0.0</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Real-time protection</div>
+              </div>
+              <span class="s-val v-require">Require</span>
+            </div>
+          </div>
+          <div class="section">
+            <div class="sec-title">Device properties</div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Minimum OS version</div>
+              </div>
+              <span class="s-val v-neutral">10.0.19041 (Win10 2004)</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Valid operating system builds</div>
+                <div class="s-desc">
+                  Optionally restrict to specific build ranges
+                </div>
+              </div>
+              <span class="s-val v-neutral">Not configured</span>
+            </div>
+          </div>
+          <div class="section">
+            <div class="sec-title">System security</div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Require password</div>
+              </div>
+              <span class="s-val v-require">Require</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left"><div class="s-name">Firewall</div></div>
+              <span class="s-val v-require">Require</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left"><div class="s-name">Antivirus</div></div>
+              <span class="s-val v-require">Require</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left"><div class="s-name">Antispyware</div></div>
+              <span class="s-val v-require">Require</span>
+            </div>
+            <div class="setting-row">
+              <div class="s-left">
+                <div class="s-name">Trusted Platform Module (TPM)</div>
+                <div class="s-desc">
+                  Required for token protection (CA-007) and Hello for Business
+                </div>
+              </div>
+              <span class="s-val v-require">Require</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-mam" style="display: none">
+        <div class="plat-row">
+          <button class="plat-btn active" onclick="showMAMPlat('both', this)">
+            iOS + Android (same policy)
+          </button>
+        </div>
+        <div class="callout callout-info" style="margin-bottom: 1.25rem">
+          <strong>Policy name:</strong> Eldib-MAM-O365-Mobile ·
+          <strong>Targeted apps:</strong> Microsoft Outlook, Microsoft Teams,
+          OneDrive, Office Mobile, SharePoint · <strong>Assignment:</strong> All
+          Users
+        </div>
+
+        <div class="section">
+          <div class="sec-title">Data protection — data transfer</div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Send org data to other apps</div>
+              <div class="s-desc">
+                Controls which apps corporate data can be shared/sent to
+              </div>
+            </div>
+            <span class="s-val v-neutral">Policy managed apps only</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Receive data from other apps</div>
+              <div class="s-desc">
+                Controls which apps can paste/send data INTO managed apps
+              </div>
+            </div>
+            <span class="s-val v-neutral">Policy managed apps only</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Save copies of org data</div>
+              <div class="s-desc">
+                Block saving to personal storage locations
+              </div>
+            </div>
+            <span class="s-val v-block">Block</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">
+                Allow user to save copies to selected services
+              </div>
+              <div class="s-desc">
+                The ONLY allowed save location for org data
+              </div>
+            </div>
+            <span class="s-val v-require">OneDrive for Business only</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Transfer telecommunication data to</div>
+              <div class="s-desc">
+                Controls phone/FaceTime calling from within apps
+              </div>
+            </div>
+            <span class="s-val v-neutral">Any dialer app</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Restrict cut, copy, paste between apps</div>
+              <div class="s-desc">
+                Prevent copy/paste of corporate content to personal apps
+              </div>
+            </div>
+            <span class="s-val v-block">Policy managed apps only</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Cut and copy character limit for any app</div>
+              <div class="s-desc">
+                Set to 0 to completely block cut/copy to unmanaged apps
+              </div>
+            </div>
+            <span class="s-val v-neutral">0 (block all)</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">
+                Screen capture and Google Assistant (Android)
+              </div>
+              <div class="s-desc">
+                Block screenshots from within managed apps
+              </div>
+            </div>
+            <span class="s-val v-block">Block</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Printing org data</div>
+              <div class="s-desc">
+                Block printing corporate documents from managed apps
+              </div>
+            </div>
+            <span class="s-val v-block">Block</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">Data protection — encryption</div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Encrypt org data</div>
+              <div class="s-desc">
+                Encrypt all corporate data stored by managed apps
+              </div>
+            </div>
+            <span class="s-val v-require">Require</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">
+                Sync policy managed app data with native apps (iOS)
+              </div>
+              <div class="s-desc">
+                Block Outlook contacts/calendar syncing to native iOS apps
+              </div>
+            </div>
+            <span class="s-val v-block">Block</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Backup org data to iTunes / iCloud (iOS)</div>
+              <div class="s-desc">
+                Block corporate data backup to personal iCloud
+              </div>
+            </div>
+            <span class="s-val v-block">Block</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">
+                Backup org data to Android backup services
+              </div>
+              <div class="s-desc">
+                Block corporate data backup to Google Drive personal
+              </div>
+            </div>
+            <span class="s-val v-block">Block</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">Access requirements — PIN & auth</div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">PIN for access</div>
+              <div class="s-desc">
+                Require app-level PIN before opening managed apps
+              </div>
+            </div>
+            <span class="s-val v-require">Require</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left"><div class="s-name">PIN type</div></div>
+            <span class="s-val v-neutral">Numeric</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Simple PIN</div>
+              <div class="s-desc">Block PINs like 1111, 1234</div>
+            </div>
+            <span class="s-val v-block">Block</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Minimum PIN length</div>
+            </div>
+            <span class="s-val v-neutral">6</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Touch ID / Face ID instead of PIN (iOS)</div>
+              <div class="s-desc">Allow biometrics to replace app PIN</div>
+            </div>
+            <span class="s-val v-require">Allow</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">PIN reset after number of days</div>
+            </div>
+            <span class="s-val v-neutral">90 days</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">
+                Work or school account credentials for access
+              </div>
+              <div class="s-desc">
+                Require corporate login to open managed app
+              </div>
+            </div>
+            <span class="s-val v-require">Require</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">
+                Recheck access requirements after (minutes of inactivity)
+              </div>
+              <div class="s-desc">
+                Re-validate PIN/auth after app goes to background
+              </div>
+            </div>
+            <span class="s-val v-neutral">30 minutes</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">
+            Conditional launch (auto-block conditions)
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Max PIN attempts</div>
+              <div class="s-desc">
+                Action after too many failed PIN attempts
+              </div>
+            </div>
+            <span class="s-val v-warn">5 attempts → Wipe corporate data</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Offline grace period</div>
+              <div class="s-desc">
+                Block app access if device hasn't checked in
+              </div>
+            </div>
+            <span class="s-val v-neutral">720 hours (30 days)</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Offline grace period — wipe</div>
+              <div class="s-desc">
+                Remove corporate data after extended offline period
+              </div>
+            </div>
+            <span class="s-val v-warn">90 days → Wipe corporate data</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Jailbroken / rooted devices</div>
+              <div class="s-desc">Block app access on compromised devices</div>
+            </div>
+            <span class="s-val v-block">Block access</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left"><div class="s-name">Min OS version</div></div>
+            <span class="s-val v-warn">iOS 16 / Android 11 → Warn</span>
+          </div>
+          <div class="setting-row">
+            <div class="s-left">
+              <div class="s-name">Disabled account</div>
+              <div class="s-desc">
+                Block app access when Entra ID account is disabled
+              </div>
+            </div>
+            <span class="s-val v-block">Block access</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-dataflow" style="display: none">
+        <div class="callout callout-success" style="margin-bottom: 1.25rem">
+          <strong>Core data flow rule:</strong> Corporate data from
+          Outlook/Teams/SharePoint can ONLY move within Microsoft managed apps.
+          The single allowed external save destination is OneDrive for Business.
+        </div>
+        <div class="data-flow-grid">
+          <div class="df-card">
+            <div class="df-card-title">Attachment download in Outlook</div>
+            <div class="df-row">
+              <span>Save to iPhone/Android storage</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+            <div class="df-row">
+              <span>Save to personal iCloud / Google Drive</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+            <div class="df-row">
+              <span>Save to OneDrive for Business</span
+              ><span class="tag-inline tag-allow">Allowed</span>
+            </div>
+            <div class="df-row">
+              <span>Open in Word / Excel (managed)</span
+              ><span class="tag-inline tag-allow">Allowed</span>
+            </div>
+            <div class="df-row">
+              <span>Open in third-party app</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+          </div>
+          <div class="df-card">
+            <div class="df-card-title">Copy / paste behavior</div>
+            <div class="df-row">
+              <span>Outlook → Teams (managed)</span
+              ><span class="tag-inline tag-allow">Allowed</span>
+            </div>
+            <div class="df-row">
+              <span>Outlook → Notes (personal)</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+            <div class="df-row">
+              <span>Outlook → WhatsApp</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+            <div class="df-row">
+              <span>Teams → Word (managed)</span
+              ><span class="tag-inline tag-allow">Allowed</span>
+            </div>
+            <div class="df-row">
+              <span>Personal app → Outlook</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+          </div>
+          <div class="df-card">
+            <div class="df-card-title">Screenshot behavior</div>
+            <div class="df-row">
+              <span>Screenshot while in Outlook</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+            <div class="df-row">
+              <span>Screenshot while in Teams</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+            <div class="df-row">
+              <span>Screenshot in personal apps</span
+              ><span class="tag-inline tag-allow">Allowed</span>
+            </div>
+            <div class="df-row">
+              <span>Screen recording (iOS)</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+          </div>
+          <div class="df-card">
+            <div class="df-card-title">Backup & sync</div>
+            <div class="df-row">
+              <span>Outlook contacts → iOS Contacts</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+            <div class="df-row">
+              <span>Outlook calendar → iOS Calendar</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+            <div class="df-row">
+              <span>Corporate data → iCloud backup</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+            <div class="df-row">
+              <span>Corporate data → Google Backup</span
+              ><span class="tag-inline tag-block">Blocked</span>
+            </div>
+          </div>
+        </div>
+        <div class="callout callout-warn" style="margin-top: 1rem">
+          <strong>Important:</strong> MAM wipe is selective — only corporate
+          data is removed. Personal apps, photos, and personal files on the
+          device are never touched. This makes it safe for BYOD enrollment.
+        </div>
+      </div>
+
+      <div id="tab-deploy" style="display: none">
+        <div class="section">
+          <div class="sec-title">
+            Step 1 — Create compliance policies (Intune admin center)
+          </div>
+          <div class="flow">
+            <span class="flow-node">Intune admin center</span
+            ><span class="flow-arrow">→</span>
+            <span class="flow-node">Devices → Compliance</span
+            ><span class="flow-arrow">→</span>
+            <span class="flow-node">Create policy</span
+            ><span class="flow-arrow">→</span>
+            <span class="flow-node">Select iOS / Android / Windows</span>
+          </div>
+          <div class="callout callout-info" style="margin-top: 8px">
+            Navigate to:
+            <strong
+              >intune.microsoft.com → Devices → Compliance policies → Create
+              policy</strong
+            >. Create one policy per platform. Assign each to "All Users" or a
+            specific group. After creating, go to Compliance → Notifications to
+            set up the email template for noncompliant users.
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">
+            Step 2 — Create app protection policy (MAM)
+          </div>
+          <div class="flow">
+            <span class="flow-node">Intune admin center</span
+            ><span class="flow-arrow">→</span>
+            <span class="flow-node">Apps → App protection policies</span
+            ><span class="flow-arrow">→</span>
+            <span class="flow-node">Create policy</span
+            ><span class="flow-arrow">→</span>
+            <span class="flow-node">iOS then Android</span>
+          </div>
+          <div class="callout callout-info" style="margin-top: 8px">
+            Navigate to:
+            <strong
+              >intune.microsoft.com → Apps → App protection policies → Create
+              policy → iOS/iPadOS</strong
+            >. Under "Apps" select: Microsoft Outlook, Microsoft Teams,
+            Microsoft OneDrive, Microsoft Office, Microsoft SharePoint. Repeat
+            for Android. Assign both to "All Users".
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">
+            Step 3 — Enable SharePoint admin center setting
+          </div>
+          <div class="callout callout-warn">
+            <strong
+              >Required for CA-006 app enforced restrictions to work:</strong
+            >
+            Go to SharePoint Admin Center → Policies → Access control →
+            Unmanaged devices → set to "Allow limited, web-only access". Without
+            this, app enforced restrictions do nothing even if the CA policy is
+            on.
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">Step 4 — Link CA-010 to the MAM policy</div>
+          <div class="flow">
+            <span class="flow-node">Entra ID → CA</span
+            ><span class="flow-arrow">→</span>
+            <span class="flow-node">CA-010 policy</span
+            ><span class="flow-arrow">→</span>
+            <span class="flow-node">Grant: Require app protection policy</span
+            ><span class="flow-arrow">→</span>
+            <span class="flow-node">Set to Report-only</span>
+          </div>
+          <div class="callout callout-success" style="margin-top: 8px">
+            Once MAM policies are deployed and users have re-opened their apps
+            (Outlook will prompt them to enroll), switch CA-010 from Report-only
+            to ON. The CA policy now enforces that only apps wrapped by your MAM
+            policy can access corporate data on iOS and Android.
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">Step 5 — Verify in Intune</div>
+          <div class="callout callout-success">
+            Monitor: <strong>Apps → Monitor → App protection status</strong> —
+            you can see per-user which apps are protected, last sync time, and
+            whether policy is applied. Also check
+            <strong>Devices → Monitor → Noncompliant devices</strong> to see
+            compliance policy violations.
+          </div>
+        </div>
+
+        <div class="callout callout-danger" style="margin-top: 8px">
+          <strong>BYOD user communication:</strong> Before enforcing, send users
+          an email explaining they must install Microsoft Outlook and other apps
+          from the App Store/Play Store. The first time they open Outlook after
+          policy assignment, they will see a prompt to register with Intune MAM
+          — they must accept this to continue accessing corporate email.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showTab(name, btn) {
+        ["compliance", "mam", "dataflow", "deploy"].forEach((t) => {
+          document.getElementById("tab-" + t).style.display = "none";
+        });
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document.getElementById("tab-" + name).style.display = "block";
+        btn.classList.add("active");
+      }
+      function showPlat(name, btn) {
+        ["ios", "android", "windows"].forEach((p) => {
+          const el = document.getElementById("plat-" + p);
+          if (el) el.style.display = "none";
+        });
+        document
+          .querySelectorAll(".plat-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("plat-" + name).style.display = "block";
+        btn.classList.add("active");
+      }
+      function showMAMPlat(name, btn) {
+        document
+          .querySelectorAll(".plat-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+    </script>
+  </body>
+</html>
